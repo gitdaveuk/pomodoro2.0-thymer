@@ -1,0 +1,185 @@
+{
+	"ver": 1,
+	"name": "Pomodoro",
+	"icon": "clock",
+	"color": 0,
+	"home": false,
+	"page_field_ids": [],
+	"item_name": "Session",
+	"description": "Track focus sessions using the Pomodoro Technique, with a built-in timer widget in the sidebar.",
+	"show_sidebar_items": true,
+	"show_cmdpal_items": true,
+	"fields": [
+		{
+			"id": "type",
+			"label": "Type",
+			"type": "choice",
+			"icon": "tag",
+			"active": true,
+			"many": false,
+			"read_only": false,
+			"choices": [
+				{
+					"id": "work",
+					"label": "Work",
+					"icon": "flame",
+					"active": true,
+					"color": "0"
+				},
+				{
+					"id": "short_break",
+					"label": "Short Break",
+					"icon": "coffee",
+					"active": true,
+					"color": "2"
+				},
+				{
+					"id": "long_break",
+					"label": "Long Break",
+					"icon": "moon",
+					"active": true,
+					"color": "4"
+				}
+			]
+		},
+		{
+			"id": "duration",
+			"label": "Duration",
+			"type": "number",
+			"icon": "clock",
+			"active": true,
+			"many": false,
+			"read_only": false,
+			"number_format": "plain"
+		},
+		{
+			"id": "start_time",
+			"label": "Started At",
+			"type": "datetime",
+			"icon": "calendar",
+			"active": true,
+			"many": false,
+			"read_only": false
+		},
+		{
+			"id": "task",
+			"label": "Task",
+			"type": "text",
+			"icon": "notes",
+			"active": true,
+			"many": false,
+			"read_only": false
+		},
+		{
+			"icon": "ti-abc",
+			"id": "title",
+			"label": "Title",
+			"many": false,
+			"read_only": false,
+			"active": true,
+			"type": "text"
+		},
+		{
+			"icon": "ti-align-left",
+			"id": "icon",
+			"label": "Icon",
+			"many": false,
+			"read_only": false,
+			"active": true,
+			"type": "text"
+		},
+		{
+			"icon": "ti-clock-edit",
+			"id": "updated_at",
+			"label": "Modified",
+			"many": false,
+			"read_only": true,
+			"active": true,
+			"type": "datetime"
+		},
+		{
+			"icon": "ti-clock-plus",
+			"id": "created_at",
+			"label": "Created",
+			"many": false,
+			"read_only": true,
+			"active": true,
+			"type": "datetime"
+		},
+		{
+			"icon": "ti-photo",
+			"id": "banner",
+			"label": "Banner",
+			"many": false,
+			"read_only": false,
+			"active": true,
+			"type": "banner"
+		},
+		{
+			"icon": "ti-folders",
+			"id": "collection",
+			"label": "Collection",
+			"many": false,
+			"read_only": false,
+			"active": true,
+			"type": "choice",
+			"choices": []
+		}
+	],
+	"sidebar_record_sort_dir": "desc",
+	"sidebar_record_sort_field_id": "start_time",
+	"managed": {
+		"fields": true,
+		"views": false,
+		"sidebar": false
+	},
+	"custom": {
+		"work_minutes": 25,
+		"short_break_minutes": 5,
+		"long_break_minutes": 15,
+		"sessions_before_long_break": 4,
+		"auto_start_next": true
+	},
+	"views": [
+		{
+			"id": "all_sessions",
+			"label": "All Sessions",
+			"description": "Every focus and break session, most recent first.",
+			"type": "table",
+			"icon": "table",
+			"shown": true,
+			"read_only": false,
+			"sort_field_id": "start_time",
+			"sort_dir": "desc",
+			"group_by_field_id": null,
+			"field_ids": [
+				"type",
+				"duration",
+				"start_time",
+				"task"
+			]
+		},
+		{
+			"id": "by_type",
+			"label": "By Type",
+			"description": "Sessions grouped by type (work, short break, long break).",
+			"type": "board",
+			"icon": "layout-kanban",
+			"shown": true,
+			"read_only": false,
+			"sort_field_id": "start_time",
+			"sort_dir": "desc",
+			"group_by_field_id": "type",
+			"field_ids": [
+				"type",
+				"duration",
+				"start_time",
+				"task"
+			]
+		}
+	],
+	"sidebar_display_mode": {
+		"mode": "list"
+	},
+	"default_banner": null
+}
